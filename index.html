@@ -1,0 +1,180 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaxTriumph - Expert services for CIT(A), ITAT, and FEMA compliance. Trusted solutions for tax appeals and foreign exchange regulations.">
+  <meta name="keywords" content="CIT(A), ITAT, FEMA, tax appeals, income tax, RBI, tax consultant">
+  <meta name="author" content="TaxTriumph">
+  <title>TaxTriumph - CIT(A), ITAT, FEMA Experts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+  <!-- Header -->
+  <header class="bg-blue-900 text-white py-4">
+    <div class="container mx-auto flex justify-between items-center px-4">
+      <h1 class="text-2xl font-bold">TaxTriumph</h1>
+      <nav>
+        <ul class="flex space-x-6">
+          <li><a href="#home" class="hover:text-yellow-400">Home</a></li>
+          <li><a href="#about" class="hover:text-yellow-400">About</a></li>
+          <li><a href="#services" class="hover:text-yellow-400">Services</a></li>
+          <li><a href="#resources" class="hover:text-yellow-400">Resources</a></li>
+          <li><a href="#contact" class="hover:text-yellow-400">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="bg-blue-800 text-white py-20 text-center">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold mb-4">Your Trusted Partner for Tax Appeals and FEMA Compliance</h2>
+      <p class="text-lg mb-6">Expert solutions for CIT(A), ITAT, and FEMA matters. Navigate complex tax and regulatory challenges with confidence.</p>
+      <a href="#contact" class="bg-yellow-400 text-blue-900 px-6 py-3 rounded-full font-semibold hover:bg-yellow-500">Get Started</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">About TaxTriumph</h2>
+      <p class="text-lg text-gray-700 mb-4">TaxTriumph specializes in providing expert guidance for CIT(A), ITAT, and FEMA-related matters. With years of experience, our team delivers tailored solutions for tax appeals and foreign exchange compliance, ensuring impartial and speedy resolutions.</p>
+      <p class="text-lg text-gray-700">Our mission is to simplify complex tax and regulatory challenges, drawing inspiration from ITAT’s motto: <em>Nishpaksh Sulabh Satvar Nyay</em> (Impartial, Easy, Speedy Justice).</p>[](https://itat.gov.in/page/about_tribunal)
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="bg-white py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">Our Services</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-4">CIT(A) Appeals</h3>
+          <p class="text-gray-700">Expert representation for appeals before the Commissioner of Income Tax (Appeals). We guide you through Form 36 filings and dispute resolution.</p>[](https://cleartax.in/s/form-36-appeal-with-itat)
+        </div>
+        <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-4">ITAT Representation</h3>
+          <p class="text-gray-700">Specialized services for appeals at the Income Tax Appellate Tribunal, ensuring compliance with procedural requirements.</p>[](https://en.wikipedia.org/wiki/Income_Tax_Appellate_Tribunal)
+        </div>
+        <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-4">FEMA Compliance</h3>
+          <p class="text-gray-700">Comprehensive support for Foreign Exchange Management Act compliance, including RBI regulations and documentation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources Section -->
+  <section id="resources" class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">Resources</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-4">Income Tax Department</h3>
+          <p class="text-gray-700">Access e-filing, ITR forms, and tax-related services. <a href="https://www.incometax.gov.in" target="_blank" class="text-blue-600 hover:underline">Visit Website</a></p>[](https://www.incometax.gov.in/iec/foportal/)
+        </div>
+        <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-4">Reserve Bank of India</h3>
+          <p class="text-gray-700">Explore FEMA guidelines and RBI regulations. <a href="https://www.rbi.org.in" target="_blank" class="text-blue-600 hover:underline">Visit Website</a></p>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-4">ITAT</h3>
+          <p class="text-gray-700">Check case status, tribunal orders, and benches. <a href="https://itat.gov.in" target="_blank" class="text-blue-600 hover:underline">Visit Website</a></p>[](https://itat.gov.in/)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="bg-white py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">Contact Us</h2>
+      <form class="max-w-lg mx-auto">
+        <div class="mb-4">
+          <label for="name" class="block text-gray-700">Name</label>
+          <input type="text" id="name" class="w-full p-2 border rounded" placeholder="Your Name" required>
+        </div>
+        <div class="mb-4">
+          <label for="email" class="block text-gray-700">Email</label>
+          <input type="email" id="email" class="w-full p-2 border rounded" placeholder="Your Email" required>
+        </div>
+        <div class="mb-4">
+          <label for="message" class="block text-gray-700">Message</label>
+          <textarea id="message" class="w-full p-2 border rounded" rows="5" placeholder="Your Query" required></textarea>
+        </div>
+        <button type="submit" class="bg-blue-900 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-800">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white py-8">
+    <div class="container mx-auto px-4 text-center">
+      <p>&copy; 2025 TaxTriumph. All rights reserved.</p>
+      <p class="mt-2">Email: contact@taxtriumph.com | Phone: +91-123-456-7890</p>
+      <div class="mt-4">
+        <a href="https://x.com/taxtriumph" target="_blank" class="text-yellow-400 hover:text-yellow-500 mx-2">X</a>
+        <a href="https://linkedin.com/company/taxtriumph" target="_blank" class="text-yellow-400 hover:text-yellow-500 mx-2">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Basic form submission handling (for demo purposes)
+    document.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Form submitted! (This is a demo, no actual submission occurs.)');
+    });
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
